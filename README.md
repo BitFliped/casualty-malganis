@@ -46,12 +46,26 @@ heal belongs under `healer` even when its status is Closed — otherwise a
 healer filtering the grid sees the class missing and reads it as unwanted.
 Tanking is handled by the single `Tanks` card rather than per class.
 
-The intro paragraph names specific gaps ("no Priest, one Shaman, one Monk and
-one Evoker who all play damage"). It goes stale the moment one of them is
+The intro paragraph names specific gaps (currently: no Evoker, no Monk healer,
+and a Shaman who plays damage first). It goes stale the moment one of them is
 filled, so read it whenever you touch a card.
 
 Getting a class colour wrong silently changes a player's class, so check
 against the canonical list rather than copying a neighbouring row.
+
+### Two guilds
+
+The page covers the retail guild (Casualty, Mal'Ganis) and the WoW Forever
+guild (Casualty Forever, Roleplay PvP ruleset). Each half lives in its own
+`data-game` wrapper and the header switch shows one at a time; `#retail`,
+`#forever` or any section id inside either opens that half. Keep the two
+halves at the same depth: Progress, Raid Nights, Roster, Recruiting, Inside.
+
+- **Retail** progress and the raid team come from Raider.IO. The raid team is
+  everyone present at the most recent kill, plus anyone the GM says was out.
+- **Forever** levels, ranks and classes come from the ClassicArmory guild
+  roster. The roster counts characters, not players. Forever has rulesets,
+  not realms.
 
 ## Deploying
 

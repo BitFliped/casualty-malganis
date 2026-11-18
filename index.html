@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Casualty is a Horde Heroic raiding and Mythic+ guild on Mal'Ganis (US). Raids Friday and Saturday, 8:30 PM Eastern. Recruiting healers and ranged damage.">
+<meta name="description" content="Casualty is a Horde guild in retail WoW on Mal'Ganis (US) and in WoW Forever as Casualty Forever. Both raid Friday and Saturday, 8:30 PM Eastern.">
 <meta name="theme-color" content="#15120F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Casualty — Mal'Ganis (US)">
-<meta property="og:description" content="Horde Heroic raiding and Mythic+ on Mal'Ganis. Friday and Saturday, 8:30 PM Eastern. Recruiting healers and ranged damage.">
+<meta property="og:title" content="Casualty — Retail and WoW Forever">
+<meta property="og:description" content="Horde raiding in retail on Mal'Ganis and in WoW Forever. Friday and Saturday, 8:30 PM Eastern.">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%2315120F"/><path d="M16 3 L23 16 L16 29 L9 16 Z" fill="%23D9743A"/></svg>'>
 <style>
 /* Baseline the artifact host normally injects; required standalone. */
@@ -21,7 +21,7 @@ img{max-width:100%}
 /* The role filter toggles el.hidden; .cls sets display:flex and would win without this. */
 [hidden]{display:none!important}
 </style>
-<title>Casualty of Mal'Ganis</title>
+<title>Casualty</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
@@ -308,6 +308,61 @@ footer{padding-block:40px;color:var(--dim);font-size:.87rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
 footer .disc{max-width:60ch;line-height:1.5}
 
+/* ---------- two guilds: switch, doors, Forever pieces ---------- */
+.gameswitch{display:flex;border:1px solid var(--rule-strong);flex:none}
+.gameswitch button{
+  font-family:var(--data);font-weight:700;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+  background:transparent;border:0;color:var(--ink-2);padding:6px 12px;cursor:pointer;
+}
+.gameswitch button+button{border-left:1px solid var(--rule-strong)}
+.gameswitch button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.navlinks[hidden]{display:none!important}
+@media(max-width:620px){.topbar .wrap{flex-wrap:wrap;height:auto;padding-block:8px;row-gap:6px}.navlinks{order:3;flex-basis:100%;margin-left:0}.gameswitch{margin-left:auto}}
+
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+@media(max-width:760px){.doors{grid-template-columns:1fr}}
+.door{
+  border:1px solid var(--rule-strong);background:color-mix(in srgb,var(--panel) 78%,transparent);
+  padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:border-color .15s;
+}
+.door.is-active{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.door-name{font-family:var(--display);font-weight:800;font-size:1.55rem;line-height:1.05}
+.door-sub{font-family:var(--data);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.door .strip{margin-top:0;padding-top:14px;gap:8px 26px}
+.door .strip-val{font-size:1.6rem}
+.door .hero-ctas{margin-top:auto;padding-top:4px}
+.door .btn{padding:9px 16px;font-size:13.5px}
+
+.ladder{border:1px solid var(--rule);background:var(--panel)}
+.ladder-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 36px;gap:12px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--rule)}
+.ladder-row:last-child{border-bottom:0}
+.ladder-name{font-family:var(--data);font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ladder-name small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.ladder-track{position:relative;height:10px;background:var(--inset);border-right:2px solid var(--fel)}
+.ladder-fill{position:absolute;inset:0 auto 0 0;background:var(--cc);opacity:.85}
+:root:not([data-theme="dark"]) .ladder-fill[data-light-edge]{box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.ladder-lvl{font-family:var(--display);font-weight:800;font-size:1.1rem;text-align:right;font-variant-numeric:tabular-nums}
+.ladder-cap{display:flex;justify-content:space-between;font-family:var(--data);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:10px 16px;border-top:1px solid var(--rule)}
+
+.brackets{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:22px;padding:0 2px}
+.bk{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;gap:6px;min-width:0}
+.bk-bar{background:var(--accent);min-height:2px}
+.bk-bar.zero{background:var(--rule-strong)}
+.bk-n{font-family:var(--display);font-weight:800;font-size:1rem;text-align:center;font-variant-numeric:tabular-nums}
+.bk-lab{font-family:var(--data);font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--dim);text-align:center;border-top:1px solid var(--rule-strong);padding-top:6px}
+
+.kill.soon{color:var(--accent)}
+.draft{
+  border:1.5px dashed var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);
+  padding:18px 20px;color:var(--ink-2);
+}
+.draft b{display:block;font-family:var(--data);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.draft ul{margin:8px 0 0;padding-left:20px}
+
+.clsrow .comp-names{gap:6px 14px}
+.clsrow .pname{font-size:14px}
+.pname .lv{font-variant-numeric:tabular-nums;color:var(--rp-dim);font-size:12px;margin-left:-2px}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -318,12 +373,23 @@ footer .disc{max-width:60ch;line-height:1.5}
 <header class="topbar">
   <div class="wrap">
     <a class="mark" href="#top">Casu<span>alty</span></a>
-    <nav class="navlinks">
+    <div class="gameswitch" role="group" aria-label="Choose a guild">
+      <button type="button" data-go="retail" aria-pressed="true">Retail</button>
+      <button type="button" data-go="forever" aria-pressed="false">Forever</button>
+    </div>
+    <nav class="navlinks" data-game-nav="retail" aria-label="Retail sections">
       <a href="#progress">Progress</a>
       <a href="#raids">Raid Nights</a>
       <a href="#roster">Roster</a>
       <a href="#recruiting">Recruiting</a>
       <a href="#inside">Inside</a>
+    </nav>
+    <nav class="navlinks" data-game-nav="forever" aria-label="Forever sections" hidden>
+      <a href="#f-progress">Progress</a>
+      <a href="#f-raids">Raid Nights</a>
+      <a href="#f-roster">Roster</a>
+      <a href="#f-recruiting">Recruiting</a>
+      <a href="#f-inside">Inside</a>
     </nav>
   </div>
 </header>
@@ -332,32 +398,55 @@ footer .disc{max-width:60ch;line-height:1.5}
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="hero-grad" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow">Horde &middot; Mal'Ganis (US) &middot; Raids 8:30 PM ET</p>
+    <p class="eyebrow">Horde &middot; US &middot; Two guilds, one crew</p>
     <h1 class="hero-title">Casualty</h1>
     <div class="hero-rule" aria-hidden="true"></div>
     <p class="tagline">Casual enough to laugh at the wipe. Serious enough to fix it.</p>
 
-    <div class="hero-ctas">
-      <a class="btn" href="#recruiting">We're recruiting</a>
-      <a class="btn ghost" href="#raids">Raid nights &amp; times</a>
-    </div>
-
-    <div class="strip">
-      <div class="strip-item"><span class="strip-val">8/8</span><span class="strip-lab">Normal</span></div>
-      <div class="strip-item"><span class="strip-val">7/8</span><span class="strip-lab">Heroic</span></div>
-      <div class="strip-item"><span class="strip-val">14</span><span class="strip-lab">Raid team</span></div>
-      <div class="strip-item"><span class="strip-val">~20</span><span class="strip-lab">Active players</span></div>
-      <span class="badge">Heroic progression</span>
+    <div class="doors">
+      <div class="door" data-door="retail">
+        <div>
+          <div class="door-name">Casualty</div>
+          <div class="door-sub">Retail &middot; Midnight &middot; Mal'Ganis</div>
+        </div>
+        <div class="strip">
+          <div class="strip-item"><span class="strip-val">8/8</span><span class="strip-lab">Heroic</span></div>
+          <div class="strip-item"><span class="strip-val">14</span><span class="strip-lab">Raid team</span></div>
+          <div class="strip-item"><span class="strip-val">~20</span><span class="strip-lab">Active players</span></div>
+          <span class="badge">Ahead of the Curve</span>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn" href="#retail">Retail guild</a>
+          <a class="btn ghost" href="#recruiting">Recruiting</a>
+        </div>
+      </div>
+      <div class="door" data-door="forever">
+        <div>
+          <div class="door-name">Casualty Forever</div>
+          <div class="door-sub">WoW Forever &middot; Roleplay PvP ruleset</div>
+        </div>
+        <div class="strip">
+          <div class="strip-item"><span class="strip-val">57</span><span class="strip-lab">Highest level</span></div>
+          <div class="strip-item"><span class="strip-val">44</span><span class="strip-lab">Characters</span></div>
+          <div class="strip-item"><span class="strip-val">Dec 9</span><span class="strip-lab">Raids open</span></div>
+          <span class="badge">Leveling</span>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn" href="#forever">Forever guild</a>
+          <a class="btn ghost" href="#f-recruiting">Recruiting</a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
+<div class="game" data-game="retail" id="retail">
 <section id="progress">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Where we are &middot; Midnight Season 2</p>
       <h2>The Venomous Abyss</h2>
-      <p class="lede">Eight bosses under the Coiled Isle, in the Vaults of Atal'Utek. Normal is cleared. Heroic is seven deep &mdash; The Coiled Altar went down in late October, and we're now on Ula'tek, with our best pull reaching the final phase at 32%. Ahead of the Curve is one boss away.</p>
+      <p class="lede">Eight bosses under the Coiled Isle, in the Vaults of Atal'Utek. Normal and Heroic are both cleared &mdash; Ula'tek went down on Heroic on Friday, November 13, and that kill earned us Ahead of the Curve. Now we're working on Heroic Kith'ix, where our best pull is 29%.</p>
     </div>
 
     <div class="tablewrap">
@@ -378,7 +467,7 @@ footer .disc{max-width:60ch;line-height:1.5}
           <tr><td class="boss">Sszorak</td><td class="d"><span class="kill yes">Down</span></td><td class="d"><span class="kill yes">Down</span></td></tr>
           <tr><td class="boss">The Twin Fangs</td><td class="d"><span class="kill yes">Down</span></td><td class="d"><span class="kill yes">Down</span></td></tr>
           <tr><td class="boss">The Coiled Altar</td><td class="d"><span class="kill yes">Down</span></td><td class="d"><span class="kill yes">Down</span></td></tr>
-          <tr class="current"><td class="boss">Ula'tek</td><td class="d"><span class="kill yes">Down</span></td><td class="d"><span class="kill now">32%</span></td></tr>
+          <tr><td class="boss">Ula'tek</td><td class="d"><span class="kill yes">Down</span></td><td class="d"><span class="kill yes">Down</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -397,7 +486,7 @@ footer .disc{max-width:60ch;line-height:1.5}
         </tbody>
       </table>
     </div>
-    <p class="tier-note">Also cleared: <b>The Tidebound Grotto</b> &mdash; Nymrissa Wavecaller down on Normal and Heroic. Every night is logged to Warcraft Logs &mdash; not to name and shame, but so we can find out which orb nobody soaked. Progress last updated November 3, 2026.</p>
+    <p class="tier-note">Also cleared: <b>The Tidebound Grotto</b> &mdash; Nymrissa Wavecaller down on Normal and Heroic. Every night is logged to Warcraft Logs &mdash; not to name and shame, but so we can find out which orb nobody soaked. Progress last updated November 18, 2026.</p>
   </div>
 </section>
 
@@ -429,7 +518,7 @@ footer .disc{max-width:60ch;line-height:1.5}
     <div class="honesty">
       <h3>We're probably not for you if&hellip;</h3>
       <ul>
-        <li>You want a Mythic raid team. We run Heroic, we're going to finish it, and that's where this group is pointed.</li>
+        <li>You want a Mythic raid team. We run Heroic, we cleared it this season, and that's where this group is pointed.</li>
         <li>You want loot council. We use group loot and trust people to trade.</li>
         <li>You go quiet when a raid leader tells you to move. Being told to fix something isn't an insult here.</li>
         <li>You only log in on raid night and want a permanent spot. The roster follows the people who show up.</li>
@@ -751,15 +840,338 @@ footer .disc{max-width:60ch;line-height:1.5}
     </div>
   </div>
 </section>
+</div>
+
+<div class="game" data-game="forever" id="forever" hidden>
+<section id="f-progress">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Where we are &middot; World of Warcraft: Forever</p>
+      <h2>The road to 60</h2>
+      <p class="lede">Forever launched on November 4 and everyone started over at level 1. Nobody in the guild has reached the level 60 cap yet. Rey Papi is closest at 57, and 4 characters are past 50. The first raids open on December 9.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="ladder-cap"><span>Highest characters</span><span>Level cap 60</span></div>
+      <div class="ladder-row">
+        <div class="ladder-name">Rey Papi<small>Druid &middot; Member</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#FF7C0A;width:95.0%"></span></div>
+        <div class="ladder-lvl">57</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Som Dot<small>Priest &middot; Recruit</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#FFFFFF;width:88.3%"></span></div>
+        <div class="ladder-lvl">53</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Balder Guy<small>Warrior &middot; Recruit</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#C69B6D;width:86.7%"></span></div>
+        <div class="ladder-lvl">52</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Ody Lumortum<small>Paladin &middot; Guild Master</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#F48CBA;width:86.7%"></span></div>
+        <div class="ladder-lvl">52</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Holy Barrya<small>Paladin &middot; Member</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#F48CBA;width:80.0%"></span></div>
+        <div class="ladder-lvl">48</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Ceaman Deaman<small>Rogue &middot; Recruit</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#FFF468;width:73.3%"></span></div>
+        <div class="ladder-lvl">44</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Meridius Obscurus<small>Rogue &middot; Member</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#FFF468;width:66.7%"></span></div>
+        <div class="ladder-lvl">40</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Croniac Vandyr<small>Hunter &middot; Member</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#AAD372;width:65.0%"></span></div>
+        <div class="ladder-lvl">39</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Storm Tiamet<small>Druid &middot; Member</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#FF7C0A;width:63.3%"></span></div>
+        <div class="ladder-lvl">38</div>
+      </div>
+      <div class="ladder-row">
+        <div class="ladder-name">Xinrekt Stormbreaker<small>Shaman &middot; Veteran</small></div>
+        <div class="ladder-track" aria-hidden="true"><span class="ladder-fill" style="--cc:#0070DD;width:63.3%"></span></div>
+        <div class="ladder-lvl">38</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.2rem;margin:40px 0 0">Every character, by level</h3>
+    <div class="brackets" role="img" aria-label="9 characters at levels 1–9, 9 characters at levels 10–19, 12 characters at levels 20–29, 7 characters at levels 30–39, 3 characters at levels 40–49, 4 characters at levels 50–59, 0 characters at levels 60">
+      <div class="bk"><span class="bk-n">9</span><span class="bk-bar" style="height:75%"></span><span class="bk-lab">1–9</span></div>
+      <div class="bk"><span class="bk-n">9</span><span class="bk-bar" style="height:75%"></span><span class="bk-lab">10–19</span></div>
+      <div class="bk"><span class="bk-n">12</span><span class="bk-bar" style="height:100%"></span><span class="bk-lab">20–29</span></div>
+      <div class="bk"><span class="bk-n">7</span><span class="bk-bar" style="height:58%"></span><span class="bk-lab">30–39</span></div>
+      <div class="bk"><span class="bk-n">3</span><span class="bk-bar" style="height:25%"></span><span class="bk-lab">40–49</span></div>
+      <div class="bk"><span class="bk-n">4</span><span class="bk-bar" style="height:33%"></span><span class="bk-lab">50–59</span></div>
+      <div class="bk"><span class="bk-n">0</span><span class="bk-bar zero" style="height:0%"></span><span class="bk-lab">60</span></div>
+    </div>
+
+    <div class="tablewrap" style="margin-top:40px">
+      <table>
+        <caption>Forever raids &mdash; opening December 9, 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Raid</th>
+            <th scope="col" class="d">Size</th>
+            <th scope="col" class="d">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="boss">The Barrow Deeps</td><td class="d">10</td><td class="d"><span class="kill soon">Dec 9</span></td></tr>
+          <tr><td class="boss">Hyjal Summit</td><td class="d">20</td><td class="d"><span class="kill soon">Dec 9</span></td></tr>
+          <tr><td class="boss">Onyxia's Lair</td><td class="d">40</td><td class="d"><span class="kill soon">Dec 9</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tier-note">Levels from the guild's ClassicArmory roster, last updated November 18, 2026. Raid dates from Blizzard's announced Forever schedule.</p>
+  </div>
+</section>
+
+<section id="f-raids">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The schedule</p>
+      <h2>Raid nights</h2>
+      <p class="lede">Same nights as the retail guild: Friday and Saturday at 8:30 PM Eastern. Forever's raids open on December 9, so these nights begin once they do.</p>
+    </div>
+
+    <div class="sched" id="f-sched">
+      <div class="night" data-day="5" data-hour="20" data-minute="30">
+        <div class="night-day">Friday</div>
+        <div class="night-time">8:30 PM</div>
+        <div class="night-tz">Eastern (ET)</div>
+        <div class="night-local" data-local>&nbsp;</div>
+        <div class="night-role">Forever raids &middot; from December 9</div>
+      </div>
+      <div class="night" data-day="6" data-hour="20" data-minute="30">
+        <div class="night-day">Saturday</div>
+        <div class="night-time">8:30 PM</div>
+        <div class="night-tz">Eastern (ET)</div>
+        <div class="night-local" data-local>&nbsp;</div>
+        <div class="night-role">Forever raids &middot; from December 9</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="f-roster">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The guild</p>
+      <h2>Who's leveling</h2>
+      <p class="lede">44 characters across nine classes. Plenty of people are running more than one, so this counts characters, not players. Levels are shown next to each name.</p>
+    </div>
+
+    <div class="roster">
+      <div class="roster-head">
+        <p class="eyebrow">Characters by class</p>
+      </div>
+      <div class="comp-row clsrow">
+        <div class="comp-role">Druids <b>6</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#FF7C0A">Rey Papi <span class="lv">57</span></span>
+          <span class="pname" style="--cc:#FF7C0A">Storm Tiamet <span class="lv">38</span></span>
+          <span class="pname" style="--cc:#FF7C0A">Sara Marie <span class="lv">31</span></span>
+          <span class="pname" style="--cc:#FF7C0A">Warmaku Earthmend <span class="lv">30</span></span>
+          <span class="pname" style="--cc:#FF7C0A">Can Mandy <span class="lv">29</span></span>
+          <span class="pname" style="--cc:#FF7C0A">Zoar Swiftwind <span class="lv">4</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Warlocks <b>6</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#8788EE">Soulsistah Voidheart <span class="lv">32</span></span>
+          <span class="pname" style="--cc:#8788EE">Zephryx Gravesoul <span class="lv">20</span></span>
+          <span class="pname" style="--cc:#8788EE">Max Blitz <span class="lv">15</span></span>
+          <span class="pname" style="--cc:#8788EE">Xintusk Demonbane <span class="lv">11</span></span>
+          <span class="pname" style="--cc:#8788EE">Slilith Stormveil <span class="lv">8</span></span>
+          <span class="pname" style="--cc:#8788EE">Som Dots <span class="lv">7</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Warriors <b>6</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#C69B6D">Balder Guy <span class="lv">52</span></span>
+          <span class="pname" style="--cc:#C69B6D">Moose Sanity <span class="lv">28</span></span>
+          <span class="pname" style="--cc:#C69B6D">Tom Nookster <span class="lv">24</span></span>
+          <span class="pname" style="--cc:#C69B6D">Max Lame <span class="lv">17</span></span>
+          <span class="pname" style="--cc:#C69B6D">Bar Thunderhorn <span class="lv">6</span></span>
+          <span class="pname" style="--cc:#C69B6D">Serg Banker <span class="lv">1</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Hunters <b>5</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#AAD372">Croniac Vandyr <span class="lv">39</span></span>
+          <span class="pname" style="--cc:#AAD372">Breezy Truearrow <span class="lv">22</span></span>
+          <span class="pname" style="--cc:#AAD372">Pankers Hunters <span class="lv">11</span></span>
+          <span class="pname" style="--cc:#AAD372">Max Air <span class="lv">7</span></span>
+          <span class="pname" style="--cc:#AAD372">Arny Benjiman <span class="lv">2</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Paladins <b>5</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#F48CBA">Ody Lumortum <span class="lv">52</span></span>
+          <span class="pname" style="--cc:#F48CBA">Holy Barrya <span class="lv">48</span></span>
+          <span class="pname" style="--cc:#F48CBA">Xinroc Deathbringer <span class="lv">26</span></span>
+          <span class="pname" style="--cc:#F48CBA">Breezy Lightshatter <span class="lv">20</span></span>
+          <span class="pname" style="--cc:#F48CBA">Dralious Tyken <span class="lv">18</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Priests <b>5</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#FFFFFF">Som Dot <span class="lv">53</span></span>
+          <span class="pname" style="--cc:#FFFFFF">Bar Shepherd <span class="lv">23</span></span>
+          <span class="pname" style="--cc:#FFFFFF">Rin Shino <span class="lv">21</span></span>
+          <span class="pname" style="--cc:#FFFFFF">Lullaby Voss <span class="lv">20</span></span>
+          <span class="pname" style="--cc:#FFFFFF">Max Mend <span class="lv">13</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Rogues <b>4</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#FFF468">Ceaman Deaman <span class="lv">44</span></span>
+          <span class="pname" style="--cc:#FFF468">Meridius Obscurus <span class="lv">40</span></span>
+          <span class="pname" style="--cc:#FFF468">Anqa Bladeshadow <span class="lv">3</span></span>
+          <span class="pname" style="--cc:#FFF468">Ody Stabs <span class="lv">1</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Shamans <b>4</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#0070DD">Xinrekt Stormbreaker <span class="lv">38</span></span>
+          <span class="pname" style="--cc:#0070DD">War Maku <span class="lv">26</span></span>
+          <span class="pname" style="--cc:#0070DD">Gurbelle Atalai <span class="lv">20</span></span>
+          <span class="pname" style="--cc:#0070DD">Ody Shocks <span class="lv">10</span></span>
+        </div>
+      </div>
+
+      <div class="comp-row clsrow">
+        <div class="comp-role">Mages <b>3</b></div>
+        <div class="comp-names">
+          <span class="pname" style="--cc:#3FC7EB">Diesel Doomfist <span class="lv">33</span></span>
+          <span class="pname" style="--cc:#3FC7EB">Xypex Grondbark <span class="lv">19</span></span>
+          <span class="pname" style="--cc:#3FC7EB">Breezy Hippo <span class="lv">18</span></span>
+        </div>
+      </div>
+    </div>
+    <p class="tier-note">Ranks: Guild Master 1 &middot; Officer 1 &middot; Veteran 3 &middot; Member 21 &middot; Initiate 11 &middot; Recruit 7.</p>
+  </div>
+</section>
+
+<section id="f-recruiting">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Recruiting</p>
+      <h2>Joining Casualty Forever</h2>
+      <p class="lede">It works the same way as the retail guild. Find the guild master or an officer in game and ask.</p>
+    </div>
+
+    <div class="apply">
+      <div class="card">
+        <p class="step">Guild master</p>
+        <h3>Ody Lumortum</h3>
+        <p>Whisper in game. Usually on in the evenings, Eastern.</p>
+      </div>
+      <div class="card">
+        <p class="step">Officer</p>
+        <h3>Pankers Hunters</h3>
+        <p>Whisper in game. Can answer questions and hand out an invite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="f-inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">For members</p>
+      <h2>Inside the guild</h2>
+    </div>
+
+    <h3 style="font-size:1.2rem;margin-bottom:14px">Officers</h3>
+    <div class="officers">
+      <div class="officer">
+        <div class="who">Ody Lumortum</div>
+        <div class="rank">Guild Master &middot; Paladin</div>
+      </div>
+      <div class="officer">
+        <div class="who">Pankers Hunters</div>
+        <div class="rank">Officer &middot; Hunter</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.2rem;margin:40px 0 14px">Links</h3>
+    <div class="links">
+      <a href="https://classic-armory.org/guild/us/forever/roleplay-pvp/Casualty%20Forever" target="_blank" rel="noopener">ClassicArmory</a>
+      <a href="https://www.wowhead.com/forever/guide/overview-features-zones-raids" target="_blank" rel="noopener">Forever overview</a>
+      <a href="https://www.wowhead.com/forever/guides/raids" target="_blank" rel="noopener">Raid guides</a>
+      <a href="https://www.wowhead.com/forever/guides/leveling" target="_blank" rel="noopener">Leveling guides</a>
+    </div>
+  </div>
+</section>
+</div>
 
 <footer>
   <div class="wrap">
-    <span><b style="font-family:var(--display);letter-spacing:.05em">CASUALTY</b> &middot; Horde &middot; Mal'Ganis (US) &middot; Founded 2024</span>
+    <span><b style="font-family:var(--display);letter-spacing:.05em">CASUALTY</b> &middot; Horde &middot; Mal'Ganis (US) &middot; Founded 2024<br><b style="font-family:var(--display);letter-spacing:.05em">CASUALTY FOREVER</b> &middot; Horde &middot; WoW Forever (US) &middot; Roleplay PvP ruleset</span>
     <span class="disc">Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft and all related marks are property of Blizzard Entertainment, Inc.</span>
   </div>
 </footer>
 
 <script>
+/* ---------- guild switcher: #retail / #forever, or any section inside either ---------- */
+(function(){
+  var KEY = 'casualty-game';
+  var games = document.querySelectorAll('[data-game]');
+  var navs = document.querySelectorAll('[data-game-nav]');
+  var btns = document.querySelectorAll('.gameswitch button');
+  var doors = document.querySelectorAll('[data-door]');
+  function show(game){
+    games.forEach(function(g){ g.hidden = g.dataset.game !== game; });
+    navs.forEach(function(n){ n.hidden = n.dataset.gameNav !== game; });
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.go === game)); });
+    doors.forEach(function(d){ d.classList.toggle('is-active', d.dataset.door === game); });
+    try{ localStorage.setItem(KEY, game); }catch(e){}
+  }
+  function route(scroll){
+    var id = decodeURIComponent((location.hash || '').slice(1));
+    var el = id ? document.getElementById(id) : null;
+    var host = el ? (el.hasAttribute('data-game') ? el : el.closest('[data-game]')) : null;
+    var game = host ? host.dataset.game : null;
+    if(!game){ try{ game = localStorage.getItem(KEY); }catch(e){} }
+    if(game !== 'retail' && game !== 'forever') game = 'retail';
+    show(game);
+    if(scroll && el && host) el.scrollIntoView();
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if(location.hash === '#' + b.dataset.go) route(true); else location.hash = b.dataset.go;
+    });
+  });
+  window.addEventListener('hashchange', function(){ route(true); });
+  route(true);
+})();
+
 /* ---------- role filter ---------- */
 (function(){
   var btns = document.querySelectorAll('.filters button');
@@ -835,14 +1247,13 @@ footer .disc{max-width:60ch;line-height:1.5}
   });
 
   if(localZone && localZone !== ZONE){
-    var foot = document.querySelector('#raids .sched');
-    if(foot){
+    document.querySelectorAll('#raids .sched, #f-sched').forEach(function(foot){
       var note = document.createElement('p');
       note.className = 'tier-note';
       note.style.gridColumn = '1 / -1';
       note.textContent = 'Local times shown for ' + localZone.replace(/_/g,' ') + '.';
       foot.appendChild(note);
-    }
+    });
   }
 
   var when = document.getElementById('cd-when');
